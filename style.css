@@ -1,0 +1,223 @@
+/* =====================================================
+    PALETA DE CORES
+   ===================================================== */
+:root {
+  --rich-black: #0D0D0D;      /* Fundo escuro principal */
+  --roxo-eletrico: #8A2BE2;   /* Roxo vibrante (detalhes) */
+  --cinza-claro: #4D4D4D;     /* Cinza usado nos campos */
+  --branco-gelo: #F2F2F2;     /* Branco suave */
+  --amarelo-dourado: #F4B917; /* Destaques e ícone */
+}
+
+/* =====================================================
+   ESTRUTURA GERAL
+   ===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Courier Prime', monospace;
+  background-color: var(--rich-black);
+  color: var(--branco-gelo);
+  height: 100vh;
+}
+
+/* =====================================================
+    CONTAINER PRINCIPAL
+   ===================================================== */
+.container {
+  display: flex;
+  height: 100vh;
+  flex-wrap: wrap;
+}
+
+/* =====================================================
+    LADO ESQUERDO (MENSAGEM E IMAGEM)
+   ===================================================== */
+.left-side {
+  background-color: var(--branco-gelo);
+  color: var(--roxo-eletrico);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 300px;
+}
+
+.welcome-text {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.welcome-text span {
+  color: var(--roxo-eletrico);
+  font-weight: bold;
+}
+
+.caveirinha img {
+  width: 300px;
+  filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+.caveirinha img:hover {
+  transform: scale(1.08);
+}
+
+/* =====================================================
+   LADO DIREITO (FORMULÁRIO)
+   ===================================================== */
+.right-side {
+  background-color: var(--rich-black);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 300px;
+  padding: 40px;
+  text-align: center;
+}
+
+.right-side h2 {
+  color: var(--branco-gelo);
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: var(--branco-gelo);
+  opacity: 0.8;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+/* =====================================================
+   FORMULÁRIO E INPUTS
+   ===================================================== */
+form {
+  width: 100%;
+  max-width: 350px;
+}
+
+/* Campos de texto e e-mail */
+form input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  background-color: var(--cinza-claro);
+  border: 1px solid #3D3D3D;
+  border-radius: 6px;
+  color: var(--branco-gelo);
+  font-size: 1.05rem;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+form input::placeholder {
+  color: var(--branco-gelo);
+  opacity: 0.8;
+}
+
+/* Efeito ao clicar (focus) */
+form input:focus {
+  background-color: var(--branco-gelo); /* Fundo branco */
+  color: var(--rich-black);             /* Texto preto */
+  border-color: var(--amarelo-dourado);   /* Borda amarelo dourado */
+  outline: none;
+}
+
+/* =====================================================
+   👁️ CAMPO DE SENHA COM ÍCONE
+   ===================================================== */
+.password-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-container input {
+  padding: 12px 42px 12px 12px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  color: var(--amarelo-dourado);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.eye-icon:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* =====================================================
+   BOTÃO PRINCIPAL
+   ===================================================== */
+form button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--rich-black);
+  border: 2px solid var(--branco-gelo);
+  border-radius: 6px;
+  color: var(--branco-gelo);
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: var(--amarelo-dourado);
+  color: var(--rich-black);
+}
+
+/* =====================================================
+   LINK DE LOGIN
+   ===================================================== */
+.login-link {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+.login-link a {
+  color: var(--roxo-eletrico);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.login-link a:hover {
+  color: var(--amarelo-dourado);
+}
+
+/* =====================================================
+    RESPONSIVIDADE
+   ===================================================== */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .left-side,
+  .right-side {
+    width: 100%;
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .caveirinha img {
+    width: 220px;
+  }
+}
+

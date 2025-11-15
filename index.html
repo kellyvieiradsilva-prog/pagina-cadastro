@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página de Cadastro | CodeVille</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="left-side">
+      <h1 class="welcome-text">Sejam bem-vindos(as) ao <span>CodeVille!</span></h1>
+      <div class="caveirinha">
+        <img src="https://i.im.ge/2025/11/04/npDlEq.caverinhacodeville.png" alt="Caveirinha do CodeVille">
+      </div>
+    </div>
+
+    <div class="right-side">
+      <h2>Crie sua conta</h2>
+      <p class="subtitle">Aprenda, cresça e transforme o futuro com a gente</p>
+
+      <form>
+        <input type="text" placeholder="Nome completo" required />
+        <input type="email" placeholder="E-mail" required />
+
+        <div class="password-container">
+          <input type="password" id="password" placeholder="Senha" required />
+          <svg id="togglePassword" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" class="eye-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 
+              9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 
+              0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+
+        <button type="submit">Cadastrar</button>
+      </form>
+
+      <p class="login-link">Já tem uma conta? <a href="index.html">Entrar</a></p>
+    </div>
+  </div>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    let isVisible = false;
+
+    togglePassword.addEventListener('click', () => {
+      isVisible = !isVisible;
+      passwordInput.type = isVisible ? 'text' : 'password';
+      togglePassword.style.opacity = isVisible ? '1' : '0.75';
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
